@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Return Book</h2>
+
+{% if active|length == 0 %}
+  <p class="text-muted">No active issues.</p>
+{% else %}
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>Issue ID</th><th>Student</th><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in active %}
+    <tr>
+      <td>{{ r.issue_id }}</td>
+      <td>{{ r.student_name }}</td>
+      <td>{{ r.book_title }}</td>
+      <td>{{ r.issue_date }}</td>
+      <td>{{ r.due_date }}</td>
+      <td>
+        <form method="post">
+          <input type="hidden" name="issue_id" value="{{ r.issue_id }}">
+          <button class="btn btn-success btn-sm">Mark Returned</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

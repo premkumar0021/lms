@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">All Issue Records</h2>
+<div class="table-responsive">
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Issue ID</th><th>Student</th><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Return Date</th><th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.issue_id }}</td>
+      <td>{{ r.student_name }}</td>
+      <td>{{ r.book_title }}</td>
+      <td>{{ r.issue_date }}</td>
+      <td>{{ r.due_date }}</td>
+      <td>{{ r.return_date if r.return_date else '-' }}</td>
+      <td>
+        {% if r.return_date %}<span class="badge text-bg-success">Returned</span>
+        {% else %}<span class="badge text-bg-warning">Issued</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

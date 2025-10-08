@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Students</h2>
+
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-3">
+    <input class="form-control" name="name" placeholder="Name" required>
+  </div>
+  <div class="col-md-3">
+    <input class="form-control" name="department" placeholder="Department">
+  </div>
+  <div class="col-md-3">
+    <input class="form-control" name="phone" placeholder="Phone">
+  </div>
+  <div class="col-md-3">
+    <input class="form-control" name="email" placeholder="Email">
+  </div>
+  <div class="col-12">
+    <button class="btn btn-success">Add Student</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Department</th><th>Phone</th><th>Email</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in students %}
+    <tr>
+      <td>{{ s.student_id }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.department }}</td>
+      <td>{{ s.phone }}</td>
+      <td>{{ s.email }}</td>
+      <td>
+        <form method="post" action="{{ url_for('delete_student', student_id=s.student_id) }}" onsubmit="return confirm('Delete this student?')" style="display:inline;">
+          <button class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

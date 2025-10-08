@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Issue Book</h2>
+
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-6">
+    <label class="form-label">Student</label>
+    <select class="form-select" name="student_id" required>
+      <option value="" selected disabled>Select student</option>
+      {% for s in students %}
+        <option value="{{ s.student_id }}">{{ s.name }} (ID {{ s.student_id }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Book</label>
+    <select class="form-select" name="book_id" required>
+      <option value="" selected disabled>Select book</option>
+      {% for b in books %}
+        <option value="{{ b.book_id }}">{{ b.title }} — (Qty: {{ b.quantity }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary">Issue</button>
+  </div>
+</form>
+{% endblock %}

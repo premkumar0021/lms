@@ -1,0 +1,77 @@
+/* ==============================
+   Global Styles
+   ============================== */
+body {
+  background-color: #f8f9fa; /* light gray */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ==============================
+   Navbar
+   ============================== */
+.navbar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ==============================
+   Cards (Dashboard)
+   ============================== */
+.card {
+  border-radius: 12px;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.card-title {
+  font-weight: 600;
+}
+
+/* ==============================
+   Tables
+   ============================== */
+.table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.table th {
+  background-color: #343a40;
+  color: #fff;
+}
+.table td, .table th {
+  vertical-align: middle;
+}
+
+/* ==============================
+   Buttons
+   ============================== */
+.btn {
+  border-radius: 20px;
+}
+.btn-success {
+  background-color: #198754;
+}
+.btn-outline-danger {
+  border-radius: 50px;
+}
+
+/* ==============================
+   Forms
+   ============================== */
+input.form-control, select.form-select {
+  border-radius: 10px;
+  box-shadow: none !important;
+}
+input.form-control:focus, select.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 6px rgba(13, 110, 253, 0.25) !important;
+}
+
+/* ==============================
+   Alerts
+   ============================== */
+.alert {
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
